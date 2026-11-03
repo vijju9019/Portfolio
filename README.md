@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ Vijay Purandare — Personal Portfolio
+# Vijay Purandare - Personal Portfolio
 
 <p align="center">
   <strong>Building Intelligent Software for the Real World.</strong>
@@ -35,7 +35,7 @@
 
 ## 📌 Overview
 
-This repository hosts the official personal portfolio website for **Vijay Purandare** — an **AI/ML Engineer, Software Developer, and AI Builder** based in Bangalore, India. 
+This repository hosts the official personal portfolio website for **Vijay Purandare**: an **AI/ML Engineer, Software Developer, and AI Builder** based in Bangalore, India. 
 
 Designed with a high-contrast, modern product aesthetic inspired by curated portfolio systems, this web application merges fluid physics-based micro-interactions, dark/light ambient theming, client-side routing, and real-time GitHub integration to showcase production-grade projects and architectural case studies.
 
@@ -96,9 +96,9 @@ Designed with a high-contrast, modern product aesthetic inspired by curated port
 
 ## 🏆 Honors & Hackathons
 
-- 🥇 **Winner — 1st Place**: GDG ZyNex Hackathon 2025
+- **Winner - 1st Place**: GDG ZyNex Hackathon 2025
 - 🏅 **Top Team**: Amazon Hackathon 6.0 (2025)
-- 🎖️ **Finalist**: Smart India Hackathon (SIH) Grand Finale 2025
+
 - 🎯 **Top 10 Finalist**: ProtoVision Ignite 2024
 - ⚡ **Participant**: Qualcomm Snapdragon AI Lab
 - 💡 **Algorithmic Problem Solving**: 100+ Data Structures & Algorithms solved across LeetCode, GeeksforGeeks, HackerRank, and CodeChef
@@ -152,7 +152,7 @@ portfolio/
 │   │   └── ThemeContext.tsx    # React theme context with localStorage sync
 │   ├── data/
 │   │   ├── achievements.ts     # Verified hackathons & certifications
-│   │   ├── experience.ts       # Samsung & Agile I Tech timeline data
+│   │   ├── experience.ts       # Samsung Innovation Campus & Agile I Tech timeline data
 │   │   ├── projects.ts         # Case study details, architecture & metrics
 │   │   ├── resume.ts           # Structured official resume data
 │   │   └── skills.ts           # Technical taxonomy & roadmap stages

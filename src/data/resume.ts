@@ -1,4 +1,4 @@
-// Official verified resume data for Vijay Purandare
+// Official verified resume data for Vijay Purandare matching resume document exactly
 
 export interface ResumeData {
   name: string;
@@ -30,7 +30,8 @@ export interface ResumeData {
   projects: {
     title: string;
     technologies: string[];
-    description: string;
+    description?: string;
+    bullets: string[];
   }[];
   achievements: string[];
   certifications: {
@@ -48,17 +49,17 @@ export const resumeData: ResumeData = {
   linkedin: 'https://linkedin.com/in/vijay-purandare',
   github: 'https://github.com/vijju9019',
   summary:
-    'Aspiring AI Engineer and Computer Science undergraduate with strong foundations in Software Engineering, Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, and Computer Networks. Experienced in designing, building, testing, and deploying scalable Web Applications using React.js, Node.js, Express.js, MongoDB, MySQL, Python, JavaScript, HTML, and CSS. Skilled in Front End Web Development, Web Design, Web Architecture, REST API development, cloud computing, Docker, Git, Agile methodologies, and Software Development Life Cycle (SDLC). Strong problem solving skills, organizational skills, attention to detail, excellent verbal communication, and team collaboration abilities.',
+    'Aspiring AI Engineer and Computer Science undergraduate with foundations in Software Engineering, Data Structures and Algorithms, Object-Oriented Programming, DBMS, Operating Systems, and Computer Networks. Experienced in building and testing web applications using React.js, Node.js, Express.js, MongoDB, MySQL, Python, JavaScript, HTML, and CSS. Skilled in REST APIs, cloud computing, Docker, Git, Agile, SDLC, problem solving, communication, and teamwork.',
   education: [
     {
       degree: 'Bachelor of Engineering in Computer Science',
       institution: 'Cambridge Institute of Technology',
       period: 'September 2025 – May 2028',
-      grade: 'CGPA: 8.2 / 10.0',
+      grade: 'CGPA: 7.1/10.0',
       coursework: [
         'Data Structures & Algorithms',
-        'Object-Oriented Programming',
-        'Database Management Systems',
+        'OOP',
+        'DBMS',
         'Operating Systems',
         'Computer Networks',
         'Web Development',
@@ -98,7 +99,7 @@ export const resumeData: ResumeData = {
     },
     {
       category: 'Cloud & DevOps',
-      skills: ['AWS', 'Docker', 'Git', 'GitHub', 'Linux', 'CI/CD', 'N8N'],
+      skills: ['AWS', 'Docker', 'Git', 'GitHub', 'Linux', 'CI/CD', 'n8n'],
     },
     {
       category: 'AI/ML',
@@ -112,7 +113,7 @@ export const resumeData: ResumeData = {
         'OOP',
         'Design Patterns',
         'SDLC',
-        'Agile Methodology',
+        'Agile',
         'Web Architecture',
         'Debugging',
         'Testing',
@@ -136,7 +137,7 @@ export const resumeData: ResumeData = {
   workExperience: [
     {
       role: 'AI/ML Intern',
-      company: 'Samsung',
+      company: 'Samsung Capston Project',
       duration: '6 Months',
       bullets: [
         'Applied AI/ML concepts in model development and experimentation.',
@@ -158,39 +159,46 @@ export const resumeData: ResumeData = {
   ],
   projects: [
     {
+      title: 'CloudBase IDE – Container-Isolated Browser IDE',
+      technologies: ['React', 'TypeScript', 'Monaco', 'xterm.js', 'Node.js', 'Docker', 'SQLite', 'Ollama'],
+      bullets: [
+        'VS Code-style browser IDE with resource-capped Docker containers for Python, Node.js, Java, C++, Go, and React.',
+        'Built Storage Guardian to block path traversal, symlink escapes, and Zip-Slip attacks within workspaces.',
+        'Added xterm.js terminal over WebSockets and offline Qwen2.5-Coder via Ollama with Monaco diff review.',
+        'Persisted projects and audit logs with native SQLite (WAL mode); built REST and Socket.IO APIs plus live web-app preview.',
+      ],
+    },
+    {
+      title: 'GWorkspace & Cloud OS',
+      technologies: ['React 19', 'TypeScript', 'Vite', 'Electron', 'Node.js', 'Supabase'],
+      bullets: [
+        'Multi-tenant cloud workspace with desktop-like UI, draggable windows, file management, and persistent state.',
+        'Isolated workspaces with Electron webview partitions, context isolation, and sandboxing.',
+        'Built state serialization and real-time sync for resume-anywhere workspace restoration.',
+        'Automated provisioning of RAM and storage quotas with an Ubuntu desktop template (terminal, IDE, browser sessions).',
+      ],
+    },
+    {
       title: 'MindDesk AI (Dragon)',
       technologies: ['React', 'TypeScript', 'Electron', 'ONNX', 'DirectML'],
-      description:
-        'Developed an on-device AI desktop assistant featuring multilingual voice interaction, screen understanding, and developer-focused error diagnosis. Integrated OCR, RAG, and local AI workflows to support intelligent assistance, code suggestions, and automated presentation generation with user-controlled execution.',
+      bullets: [
+        'On-device AI desktop assistant with multilingual voice interaction, screen understanding, and developer error diagnosis.',
+        'Integrated OCR, RAG, and local AI workflows for code suggestions and automated presentation generation.',
+        'Runs fully on-device with ONNX and DirectML for private inference, with user-controlled execution of actions.',
+      ],
     },
     {
       title: 'OminiAI – AI-Powered Web Scraper',
       technologies: ['React', 'TypeScript', 'Chrome APIs', 'Manifest V3'],
-      description:
-        'Built an intelligent browser extension that identifies repeating webpage structures and extracts structured information such as titles, prices, dates, and images. Implemented dynamic pagination, infinite-scroll handling, data previews, and export functionality supporting CSV, XLSX, and JSON formats.',
-    },
-    {
-      title: 'GWorkspace Enterprise',
-      technologies: ['React', 'TypeScript', 'Vite', 'Electron', 'Node.js', 'Supabase'],
-      description:
-        'Developed a cloud-powered workspace platform that brings desktop-like functionality into a unified application. Built interactive workspaces with draggable windows, file management, and persistent application state. Integrated frontend and backend services to support workspace management and cloud-based functionality.',
-    },
-    {
-      title: 'Google Workspace Management System',
-      technologies: ['React.js', 'Node.js', 'MongoDB', 'Google Workspace API'],
-      description:
-        'Built an administration platform for managing Google Workspace operations. Integrated Google Admin SDK APIs to support user provisioning, group management, and access control. Implemented OAuth 2.0 authentication and backend services to handle administrative workflows and secure API interactions.',
-    },
-    {
-      title: 'Cloud Infrastructure Monitoring Platform',
-      technologies: ['AWS', 'Docker', 'Python', 'React.js'],
-      description:
-        'Developed a monitoring platform to track cloud infrastructure and application health. Worked on containerizing services with Docker and integrating monitoring capabilities for collecting system metrics, analyzing logs, and displaying information through interactive dashboards. Explored automated alerts to help identify potential infrastructure issues.',
+      bullets: [
+        'Browser extension detecting repeating page structures to extract titles, prices, dates, and images.',
+        'Handles pagination and infinite scroll with data preview and CSV, XLSX, and JSON export.',
+        'Built on Chrome APIs and Manifest V3 to turn unstructured pages into clean, structured datasets in the browser.',
+      ],
     },
   ],
   achievements: [
     'Top Team – Amazon Hackathon 6.0 2025',
-    'Finalist – Smart India Hackathon Grand Finale 2025',
     'Winner – GDG ZyNex Hackathon 2025',
     'Top 10 Finalist – ProtoVision Ignite 2024',
     'Participant – Snapdragon AI Lab',

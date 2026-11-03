@@ -1,135 +1,193 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Wrench, Sparkles, CheckCircle2 } from 'lucide-react';
-import { skillCategories } from '@/data/skills';
+import { useState, useRef } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+
+const ROW_1_TEXT =
+  'MONGODB • SUPABASE • GIT • LINUX • N8N • PYTHON • PYTORCH • SCIKIT-LEARN • FASTAPI • DOCKER • AWS • ';
+
+const ROW_2_TEXT =
+  'TENSORFLOW • NUMPY • PANDAS • MATPLOTLIB • SEABORN • REACT • TYPESCRIPT • NODE.JS • MONACO • SQL • ';
+
+const SKILL_CATEGORIES = [
+  {
+    id: 'ai-ml',
+    title: 'AI & Machine Learning',
+    description: 'Statistical modeling, deep learning architectures, and predictive frameworks.',
+    skills: [
+      { name: 'Scikit-learn', level: 'Model training, pipelines & evaluation' },
+      { name: 'PyTorch / Neural Nets', level: 'Deep learning & neural architectures' },
+      { name: 'Natural Language Processing', level: 'Tokenization, embeddings & transformers' },
+      { name: 'Regression & Classification', level: 'Supervised predictive algorithms' },
+      { name: 'Clustering & Ensembles', level: 'Unsupervised & ensemble learning' },
+      { name: 'Generative AI', level: 'LLM inference & prompt engineering' },
+    ],
+  },
+  {
+    id: 'data-science',
+    title: 'Data Science & Analytics',
+    description: 'Exploratory data analysis, statistical tests, and visual storytelling.',
+    skills: [
+      { name: 'Pandas', level: 'Data manipulation & transformation' },
+      { name: 'NumPy', level: 'Numerical linear algebra & array computing' },
+      { name: 'Matplotlib & Seaborn', level: 'Statistical visualization & dashboards' },
+      { name: 'Exploratory Data Analysis', level: 'Hypothesis testing & anomaly detection' },
+      { name: 'Feature Engineering', level: 'Scaling, encoding & dimensionality reduction' },
+    ],
+  },
+  {
+    id: 'languages',
+    title: 'Programming Languages',
+    description: 'Core syntaxes for algorithms, data structures, and production services.',
+    skills: [
+      { name: 'Python', level: 'Primary language for AI/ML & backend' },
+      { name: 'Java', level: 'Object-oriented programming & DSA' },
+      { name: 'C++', level: 'Competitive programming & memory models' },
+      { name: 'JavaScript & TypeScript', level: 'Type-safe full-stack application development' },
+      { name: 'SQL', level: 'Complex relational querying & schema design' },
+    ],
+  },
+  {
+    id: 'fullstack',
+    title: 'Full Stack & Backend',
+    description: 'Responsive user interfaces and scalable server architectures.',
+    skills: [
+      { name: 'React.js', level: 'Stateful UI components & hooks' },
+      { name: 'Node.js & Express.js', level: 'RESTful microservices & middleware' },
+      { name: 'FastAPI', level: 'High-throughput asynchronous Python APIs' },
+      { name: 'Tailwind CSS', level: 'Utility-first responsive layouts' },
+    ],
+  },
+  {
+    id: 'cloud-devops',
+    title: 'Cloud, DevOps & Databases',
+    description: 'Containerization, persistent storage, and infrastructure management.',
+    skills: [
+      { name: 'Docker', level: 'Containerization & isolated environments' },
+      { name: 'AWS & Cloud Services', level: 'Cloud hosting & compute services' },
+      { name: 'MongoDB & MySQL', level: 'NoSQL document & relational persistence' },
+      { name: 'Supabase', level: 'PostgreSQL, auth & edge functions' },
+      { name: 'Git & GitHub', level: 'Version control & collaborative workflows' },
+      { name: 'Linux', level: 'Command line scripting & server management' },
+    ],
+  },
+];
 
 export default function TechStack() {
-  const [activeCategory, setActiveCategory] = useState(skillCategories[0].id);
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState(SKILL_CATEGORIES[0].id);
+  const active = SKILL_CATEGORIES.find((c) => c.id === activeCategory)!;
+  const bannerRef = useRef<HTMLDivElement>(null);
 
-  const active = skillCategories.find((c) => c.id === activeCategory)!;
+  // Track scroll progress of the banner relative to the viewport (exact same as Marquee.tsx)
+  const { scrollYProgress } = useScroll({
+    target: bannerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // Responsive spring interpolation matching Marquee.tsx exactly (calm, slow, smooth)
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  // Row 1 (MONGODB • SUPABASE...) translates right-to-left at exact same speed as upside Data Science
+  const xTop = useTransform(smoothProgress, [0, 1], ['12%', '-32%']);
+
+  // Row 2 (TENSORFLOW • NUMPY...) translates left-to-right at exact same speed as upside Data Science
+  const xBottom = useTransform(smoothProgress, [0, 1], ['-32%', '12%']);
 
   return (
-    <section id="skills" className="relative z-10 py-24 lg:py-32 border-t border-stone-200/80 dark:border-[#1a1a1e]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Pill Label */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 mb-6"
-        >
-          <Wrench size={13} />
-          <span>CORE CAPABILITIES</span>
-        </motion.div>
+    <section id="skills" className="relative bg-background overflow-hidden py-14 sm:py-18 md:py-20 border-b border-border">
+      {/* 1. VELOCITY / MARQUEE BANNERS (Exact same slow, calm scroll speed as the Data Science marquee) */}
+      <div
+        ref={bannerRef}
+        className="relative overflow-hidden py-4 sm:py-6 space-y-1 sm:space-y-2 border-b border-border mb-16 select-none"
+      >
+        <div className="absolute inset-y-0 left-0 w-16 sm:w-28 md:w-40 bg-linear-to-r from-background via-background/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-16 sm:w-28 md:w-40 bg-linear-to-l from-background via-background/80 to-transparent z-10 pointer-events-none" />
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
-        >
+        {/* Row 1 - Leftward on scroll down */}
+        <div className="overflow-hidden whitespace-nowrap flex leading-none py-1 sm:py-1.5">
+          <motion.div style={{ x: xTop }} className="flex shrink-0 gap-4 sm:gap-6 will-change-transform">
+            {[0, 1, 2, 3].map((idx) => (
+              <span
+                key={idx}
+                className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.2rem] font-black text-foreground uppercase tracking-tighter italic whitespace-nowrap leading-[0.85] select-none"
+              >
+                {ROW_1_TEXT}
+              </span>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Row 2 - Rightward on scroll down */}
+        <div className="overflow-hidden whitespace-nowrap flex leading-none py-1 sm:py-1.5">
+          <motion.div style={{ x: xBottom }} className="flex shrink-0 gap-4 sm:gap-6 will-change-transform">
+            {[0, 1, 2, 3].map((idx) => (
+              <span
+                key={idx}
+                className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.2rem] font-black text-foreground uppercase tracking-tighter italic whitespace-nowrap leading-[0.85] select-none"
+              >
+                {ROW_2_TEXT}
+              </span>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+
+      {/* 2. INDEXED SPECIFICATION MATRIX */}
+      <div className="max-w-[1920px] mx-auto px-4 sm:px-6 md:px-12 lg:px-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-6 mb-10">
           <div>
-            <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-stone-900 dark:text-[#f5f5f7] font-['Poppins'] mb-3">
-              Technology Stack
+            <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.3em] text-foreground/50 block mb-2">
+              Technical Competencies
+            </span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground">
+              Skills &amp; Architecture
             </h2>
-            <p className="text-stone-600 dark:text-[#a1a1aa] text-base max-w-xl">
-              Real tools and frameworks used across production code, hackathons, and research pipelines. No fabricated proficiency meters.
-            </p>
           </div>
+          <p className="text-xs sm:text-sm font-mono text-foreground/60 max-w-md">
+            Verified frameworks, mathematical libraries, and development environments used across AI systems.
+          </p>
+        </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-stone-500 dark:text-[#71717a]">
-            <CheckCircle2 size={14} className="text-emerald-500" />
-            <span>Interactive Tooltips Enabled</span>
-          </div>
-        </motion.div>
-
-        {/* Category Navigation Pills (CvDaw Style) */}
-        <div className="flex flex-wrap gap-2.5 mb-10">
-          {skillCategories.map((cat) => (
+        {/* Tabs */}
+        <div className="flex flex-wrap gap-2 mb-8">
+          {SKILL_CATEGORIES.map((cat) => (
             <button
               key={cat.id}
+              type="button"
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-sm text-xs font-mono uppercase tracking-wider transition-all cursor-pointer border ${
                 activeCategory === cat.id
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25 scale-105'
-                  : 'bg-white dark:bg-[#121316] text-stone-600 dark:text-[#a1a1aa] hover:bg-stone-100 dark:hover:bg-white/[0.06] hover:text-stone-900 dark:hover:text-white border border-stone-200/90 dark:border-[#1f2026]'
+                  ? 'border-foreground bg-foreground text-background font-bold'
+                  : 'border-border bg-muted/30 text-foreground/65 hover:bg-muted hover:text-foreground'
               }`}
             >
-              {cat.label}
+              {cat.title}
             </button>
           ))}
         </div>
 
-        {/* Skill Cards Grid */}
-        <motion.div
-          key={activeCategory}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 mb-14"
-        >
+        {/* Skills Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {active.skills.map((skill) => (
             <div
               key={skill.name}
-              onMouseEnter={() => setHoveredSkill(skill.name)}
-              onMouseLeave={() => setHoveredSkill(null)}
-              className="relative group"
+              className="p-5 rounded-sm border border-border bg-muted/20 hover:bg-muted/50 hover:border-foreground/30 transition-all duration-200"
             >
-              <motion.div
-                whileHover={{ y: -4, scale: 1.02 }}
-                transition={{ duration: 0.2 }}
-                className={`p-4 rounded-2xl border transition-all duration-200 cursor-default flex flex-col items-center justify-center text-center min-h-[92px] ${
-                  hoveredSkill === skill.name
-                    ? 'border-blue-500/50 bg-gradient-to-b from-blue-500/10 to-transparent shadow-lg shadow-blue-500/10'
-                    : 'border-stone-200/90 dark:border-[#1f2026] bg-white dark:bg-[#121316] hover:border-stone-300 dark:hover:border-[#2a2c34] shadow-sm'
-                }`}
-              >
-                <div className="text-xs sm:text-sm font-bold text-stone-900 dark:text-white font-['Poppins'] leading-tight mb-1">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <h4 className="text-base sm:text-lg font-bold text-foreground tracking-tight">
                   {skill.name}
-                </div>
-                <span className="text-[10px] font-mono text-stone-400 dark:text-[#71717a]">
-                  Verified
+                </h4>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-foreground/40">
+                  VERIFIED
                 </span>
-              </motion.div>
-
-              {/* Tooltip */}
-              {hoveredSkill === skill.name && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 z-30 w-56 p-3 rounded-xl border border-stone-200 dark:border-[#2a2c34] bg-white dark:bg-[#181920] shadow-xl text-left pointer-events-none"
-                >
-                  <div className="text-[11px] font-bold text-blue-600 dark:text-blue-400 font-mono mb-1">
-                    {skill.name}
-                  </div>
-                  <p className="text-stone-600 dark:text-[#a1a1aa] text-xs leading-relaxed">
-                    {skill.description}
-                  </p>
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1.5 w-3 h-3 border-r border-b border-stone-200 dark:border-[#2a2c34] bg-white dark:bg-[#181920] rotate-45" />
-                </motion.div>
-              )}
+              </div>
+              <p className="text-xs sm:text-sm text-foreground/60 leading-relaxed font-mono">
+                {skill.level}
+              </p>
             </div>
           ))}
-        </motion.div>
-
-        {/* All Technologies Compact Cloud */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#121316] border border-stone-200/90 dark:border-[#1f2026] shadow-sm">
-          <div className="flex items-center gap-2 text-xs font-mono text-stone-400 dark:text-[#71717a] uppercase tracking-wider mb-4">
-            <Sparkles size={13} className="text-amber-500" />
-            <span>Complete Engineering Index</span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {skillCategories.flatMap((c) => c.skills).map((s) => (
-              <span
-                key={`all-${s.name}`}
-                className="px-3 py-1 rounded-lg border border-stone-200 dark:border-[#1f2026] bg-stone-50 dark:bg-white/[0.03] text-stone-600 dark:text-[#888b94] text-xs font-mono hover:text-stone-900 dark:hover:text-white hover:border-blue-400 transition-colors cursor-default"
-              >
-                {s.name}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </section>

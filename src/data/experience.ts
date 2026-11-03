@@ -14,22 +14,21 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    id: 'samsung-aiml-intern',
+    id: 'samsung-capstone-project',
     role: 'AI/ML Intern',
-    company: 'Samsung',
+    company: 'Samsung Capston Project',
     type: 'internship',
     period: '6 Months',
     location: 'Bangalore, India',
     description:
-      'Worked as an AI/ML Intern focusing on model development, data engineering pipelines, and exploring AI-driven solutions.',
+      'Applied AI/ML concepts in model development, data preparation, feature engineering, and model evaluation workflows for intelligent systems experimentation.',
     responsibilities: [
       'Applied AI/ML concepts in model development and experimentation.',
-      'Supported data preparation, feature engineering, model training, and evaluation workflows.',
-      'Explored AI-driven solutions and collaborated on cross-functional technical activities.',
-      'Evaluated model accuracy, loss metrics, and inference optimization techniques.',
+      'Supported data preparation, model training, and evaluation workflows.',
+      'Explored AI-driven solutions and collaborated on technical activities.',
     ],
-    technologies: ['Python', 'TensorFlow', 'Scikit-learn', 'Pandas', 'NumPy', 'Deep Learning', 'NLP'],
-    current: false,
+    technologies: ['TensorFlow', 'Scikit-learn', 'Pandas', 'NumPy', 'Machine Learning Models', 'Deep Learning'],
+    current: true,
   },
   {
     id: 'agile-i-security-intern',
@@ -41,10 +40,10 @@ export const experiences: Experience[] = [
     description:
       'Engineered Python security automation scripts, conducted vulnerability assessments, and collaborated in Agile sprint cycles.',
     responsibilities: [
-      'Built Python automation scripts for security analysis, log monitoring, and reporting.',
-      'Collaborated with cross-functional engineering teams using Agile methodologies.',
-      'Worked extensively with Linux environments, networking protocols, debugging, troubleshooting, and system monitoring.',
-      'Performed vulnerability analysis, security testing, and root-cause investigations.',
+      'Built Python automation scripts for security analysis and reporting.',
+      'Collaborated with cross-functional teams using Agile methodologies.',
+      'Worked with Linux, networking, debugging, troubleshooting, and monitoring.',
+      'Performed testing, vulnerability analysis, and root-cause investigations.',
     ],
     technologies: ['Python', 'Linux', 'Networking', 'Security Automation', 'Agile', 'Vulnerability Analysis'],
     current: false,

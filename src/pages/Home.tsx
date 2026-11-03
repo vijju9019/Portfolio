@@ -1,55 +1,45 @@
 import Hero from '@/components/Hero';
+import Marquee from '@/components/Marquee';
 import About from '@/components/About';
 import FeaturedProjects from '@/components/FeaturedProjects';
 import TechStack from '@/components/TechStack';
-import MLRoadmap from '@/components/MLRoadmap';
 import Experience from '@/components/Experience';
 import Achievements from '@/components/Achievements';
-import GitHubProjects from '@/components/GitHubProjects';
-import Services from '@/components/Services';
-import CurrentFocus from '@/components/CurrentFocus';
 import Contact from '@/components/Contact';
+import FloatingSocials from '@/components/FloatingSocials';
 import { getFeaturedProjects } from '@/data/projects';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FolderGit2, Sparkles } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ArrowRight, FolderGit2 } from 'lucide-react';
 
-// Section 9: All Projects Preview Banner before What I Build
+// Section: Directory Preview Banner
 function AllProjectsPreview() {
   return (
-    <section className="relative z-10 py-16 border-t border-stone-200/80 dark:border-[#1a1a1e]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-        >
-          <div className="absolute -right-10 -bottom-10 w-60 h-60 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-
-          <div className="relative z-10 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-mono font-bold tracking-wider mb-3">
-              <FolderGit2 size={13} />
+    <section className="relative py-14 sm:py-20 border-b border-border bg-background">
+      <div className="max-w-[1920px] mx-auto px-4 sm:px-6 md:px-12 lg:px-20">
+        <div className="p-8 sm:p-12 rounded-sm border border-border bg-muted/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-foreground/50 mb-3">
+              <FolderGit2 size={14} />
               <span>PROJECT DIRECTORY</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold font-['Poppins'] tracking-tight mb-2">
-              Explore All Flagship & Open-Source Repositories
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-foreground mb-3">
+              Explore All Flagship &amp; Open-Source Projects
             </h3>
-            <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
-              Browse the complete repository index, filter by domain (AI/ML, Web, Desktop, Backend), and inspect deep architectural case studies.
+            <p className="text-xs sm:text-sm text-foreground/65 leading-relaxed font-light">
+              Browse the complete repository index, filter by domain (AI/ML, Data Science, Web, Cloud), and inspect deep architectural case studies.
             </p>
           </div>
 
-          <div className="relative z-10 shrink-0">
+          <div className="shrink-0">
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-stone-900 text-sm font-bold font-['Poppins'] shadow-lg hover:bg-stone-100 hover:scale-105 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-foreground text-background text-xs font-mono uppercase tracking-wider font-bold hover:bg-foreground/90 transition-all cursor-pointer"
             >
               <span>Browse All Projects</span>
-              <ArrowRight size={16} />
+              <ArrowRight size={14} />
             </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -59,41 +49,35 @@ export default function Home() {
   const featured = getFeaturedProjects();
 
   return (
-    <main>
+    <main className="relative min-h-screen w-full overflow-x-hidden bg-background text-foreground">
+      {/* Floating right dock */}
+      <FloatingSocials />
+
       {/* 1. HERO */}
       <Hero />
 
-      {/* 2. ABOUT */}
+      {/* 2. MARQUEE */}
+      <Marquee />
+
+      {/* 3. ABOUT & TECH STACKS */}
       <About />
 
-      {/* 3. SELECTED PROJECTS */}
+      {/* 4. SELECTED PROJECTS */}
       <FeaturedProjects projects={featured} />
 
-      {/* 4. TECH STACK */}
+      {/* 5. TECH STACK SPECIFICATION & VELOCITY MARQUEE */}
       <TechStack />
-
-      {/* 5. AI / ML JOURNEY */}
-      <MLRoadmap />
 
       {/* 6. EXPERIENCE */}
       <Experience />
 
-      {/* 7. ACHIEVEMENTS */}
+      {/* 7. ACHIEVEMENTS & RECOGNITIONS */}
       <Achievements />
 
-      {/* 8. GITHUB ACTIVITY */}
-      <GitHubProjects />
-
-      {/* 9. ALL PROJECTS PREVIEW */}
+      {/* 8. REPOSITORY DIRECTORY BANNER */}
       <AllProjectsPreview />
 
-      {/* 10. WHAT I BUILD */}
-      <Services />
-
-      {/* 11. CURRENTLY BUILDING */}
-      <CurrentFocus />
-
-      {/* 12. CONTACT */}
+      {/* 9. CONTACT */}
       <Contact />
     </main>
   );

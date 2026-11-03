@@ -3,13 +3,14 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ThemeProvider } from '@/context/ThemeContext';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import BackgroundCanvas from '@/components/BackgroundCanvas';
-import CustomCursor from '@/components/CustomCursor';
+import ScrollProgress from '@/components/ScrollProgress';
 import CommandPalette from '@/components/CommandPalette';
 import Home from '@/pages/Home';
 import ProjectsPage from '@/pages/ProjectsPage';
 import ProjectDetail from '@/pages/ProjectDetail';
 import ResumePage from '@/pages/ResumePage';
+import PrivacyPage from '@/pages/PrivacyPage';
+import TermsPage from '@/pages/TermsPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -40,13 +41,12 @@ export default function App() {
     <ThemeProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <CustomCursor />
 
-        <div className="min-h-screen bg-[#faf8f5] dark:bg-[#0c0d10] text-stone-900 dark:text-[#f4f4f5] relative selection:bg-blue-600/25 selection:text-blue-900 dark:selection:text-white transition-colors duration-200">
-          {/* Ambient theme-adaptive background */}
-          <BackgroundCanvas />
+        <div className="min-h-screen bg-background text-foreground relative selection:bg-foreground selection:text-background transition-colors duration-200">
+          {/* Scroll progress line */}
+          <ScrollProgress />
 
-          {/* Sticky top navigation */}
+          {/* Navigation Bar */}
           <Navbar onCommandPaletteOpen={() => setCommandPaletteOpen(true)} />
 
           {/* Page Routing */}
@@ -55,6 +55,8 @@ export default function App() {
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/resume" element={<ResumePage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
           </Routes>
 
           {/* Global Footer */}

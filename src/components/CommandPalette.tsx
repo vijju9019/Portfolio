@@ -99,7 +99,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     {
       id: 'nav-achievements',
       title: 'Recognition & Hackathons',
-      subtitle: 'Smart India Hackathon, Qualcomm Snapdragon AI Lab',
+      subtitle: 'Amazon Hackathon, Qualcomm Snapdragon AI Lab',
       category: 'Navigation',
       action: () => {
         navigate('/');
@@ -119,7 +119,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     {
       id: 'nav-contact',
       title: 'Contact',
-      subtitle: "Let's Build Something — Get in touch",
+      subtitle: "Let's Build Something - Get in touch",
       category: 'Navigation',
       action: () => {
         navigate('/');
@@ -162,6 +162,13 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       subtitle: 'https://linkedin.com/in/vijay-purandare',
       category: 'External',
       action: () => window.open('https://linkedin.com/in/vijay-purandare', '_blank'),
+    },
+    {
+      id: 'ext-instagram',
+      title: 'Instagram (@jsttviji09)',
+      subtitle: 'https://instagram.com/jsttviji09',
+      category: 'External',
+      action: () => window.open('https://instagram.com/jsttviji09', '_blank'),
     },
   ];
 
@@ -207,15 +214,15 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
 
           {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
+            initial={{ opacity: 0, scale: 0.98, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="relative w-full max-w-xl bg-white dark:bg-[#121316] border border-stone-200 dark:border-[#22242c] rounded-3xl shadow-2xl overflow-hidden z-10"
+            exit={{ opacity: 0, scale: 0.98, y: -10 }}
+            transition={{ duration: 0.15 }}
+            className="relative w-full max-w-xl bg-background border border-border rounded-sm shadow-2xl overflow-hidden z-10"
           >
             {/* Search Input Bar */}
-            <div className="flex items-center px-4 py-3.5 border-b border-stone-200 dark:border-[#1f2026] bg-stone-50 dark:bg-[#15161c]">
-              <Search size={18} className="text-stone-400 dark:text-[#71717a] mr-3 shrink-0" />
+            <div className="flex items-center px-4 py-3 border-b border-border bg-muted/40">
+              <Search size={16} className="text-foreground/60 mr-3 shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -225,27 +232,27 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                   setSelectedIndex(0);
                 }}
                 onKeyDown={handleKeyDown}
-                placeholder="Search command, project, or section..."
-                className="w-full bg-transparent text-stone-900 dark:text-white placeholder-stone-400 dark:placeholder-[#52525b] text-sm focus:outline-none"
+                placeholder="Search index, project, or section..."
+                className="w-full bg-transparent text-foreground placeholder:text-foreground/40 text-xs font-mono focus:outline-none"
               />
               {query && (
                 <button
                   onClick={() => setQuery('')}
-                  className="p-1 rounded text-stone-400 hover:text-stone-800 dark:hover:text-white"
+                  className="p-1 text-[#686B67] hover:text-[#202321] dark:hover:text-[#F5F4EF]"
                 >
                   <X size={14} />
                 </button>
               )}
-              <kbd className="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[10px] font-mono text-stone-400 dark:text-[#71717a] bg-stone-200/60 dark:bg-white/[0.05] border border-stone-300 dark:border-[#2a2c34] rounded">
+              <kbd className="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[10px] font-mono text-foreground/60 bg-background border border-border rounded-xs">
                 ESC
               </kbd>
             </div>
 
             {/* Results List */}
-            <div className="max-h-80 overflow-y-auto p-2 divide-y divide-stone-100 dark:divide-[#1a1b20]">
+            <div className="max-h-80 overflow-y-auto p-2 divide-y divide-border/60 font-mono">
               {filtered.length === 0 ? (
-                <div className="py-10 text-center text-sm text-stone-400 dark:text-[#71717a]">
-                  No matching results for "{query}"
+                <div className="py-10 text-center text-xs text-foreground/60">
+                  No matching index entries for "{query}"
                 </div>
               ) : (
                 filtered.map((item, idx) => {
@@ -258,40 +265,44 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                         onClose();
                       }}
                       onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl cursor-pointer transition-all ${
+                      className={`flex items-center justify-between px-3 py-2 rounded-sm cursor-pointer transition-colors ${
                         isSelected
-                          ? 'bg-blue-600/10 dark:bg-blue-600/20 text-blue-600 dark:text-white border border-blue-500/30 font-semibold'
-                          : 'text-stone-700 dark:text-[#a1a1aa] hover:bg-stone-100 dark:hover:bg-white/[0.04]'
+                          ? 'bg-foreground text-background text-white font-bold'
+                          : 'text-foreground hover:bg-muted'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div
-                          className={`p-2 rounded-xl shrink-0 ${
+                          className={`p-1.5 rounded-sm shrink-0 ${
                             isSelected
-                              ? 'bg-blue-600 text-white'
-                              : 'bg-stone-100 dark:bg-white/[0.04] text-stone-500 dark:text-[#71717a]'
+                              ? 'bg-white/20 text-white'
+                              : 'bg-muted/40 text-foreground/60'
                           }`}
                         >
-                          {item.category === 'Navigation' && <Compass size={14} />}
-                          {item.category === 'Projects' && <FolderGit2 size={14} />}
-                          {item.category === 'Quick Actions' && <FileText size={14} />}
-                          {item.category === 'External' && <ExternalLink size={14} />}
+                          {item.category === 'Navigation' && <Compass size={13} />}
+                          {item.category === 'Projects' && <FolderGit2 size={13} />}
+                          {item.category === 'Quick Actions' && <FileText size={13} />}
+                          {item.category === 'External' && <ExternalLink size={13} />}
                         </div>
                         <div className="truncate">
-                          <div className={`text-sm ${isSelected ? 'text-blue-900 dark:text-white font-bold' : 'text-stone-800 dark:text-[#e4e4e7]'}`}>
+                          <div className="text-xs truncate">
                             {item.title}
                           </div>
-                          <div className="text-xs text-stone-400 dark:text-[#71717a] truncate font-normal">
+                          <div className={`text-[10px] truncate ${isSelected ? 'text-white/80' : 'text-foreground/60'}`}>
                             {item.subtitle}
                           </div>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0 ml-3">
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-stone-100 dark:bg-white/[0.04] text-stone-500 dark:text-[#52525b]">
+                        <span className={`text-[9px] uppercase px-1.5 py-0.5 rounded-xs border ${
+                          isSelected
+                            ? 'border-white/30 text-white'
+                            : 'border-border text-foreground/60'
+                        }`}>
                           {item.category}
                         </span>
-                        {isSelected && <ArrowRight size={14} className="text-blue-500" />}
+                        {isSelected && <ArrowRight size={13} className="text-white" />}
                       </div>
                     </div>
                   );
@@ -300,12 +311,12 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
             </div>
 
             {/* Footer Navigation Hints */}
-            <div className="flex items-center justify-between px-4 py-2.5 border-t border-stone-200 dark:border-[#1f2026] bg-stone-50 dark:bg-[#0c0d10] text-[11px] text-stone-400 dark:text-[#52525b] font-mono">
+            <div className="flex items-center justify-between px-4 py-2 border-t border-border bg-muted/40 text-[10px] text-foreground/60 font-mono">
               <div className="flex items-center gap-3">
                 <span>↑↓ navigate</span>
                 <span>↵ select</span>
               </div>
-              <div>Vijay Purandare Command Suite</div>
+              <div>Vijay Purandare Navigation Suite</div>
             </div>
           </motion.div>
         </div>
