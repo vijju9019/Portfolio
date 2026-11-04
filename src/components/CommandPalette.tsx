@@ -159,9 +159,9 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     {
       id: 'ext-linkedin',
       title: 'LinkedIn Profile',
-      subtitle: 'https://linkedin.com/in/vijay-purandare',
+      subtitle: 'https://www.linkedin.com/in/vijay-purandare-0283672b1',
       category: 'External',
-      action: () => window.open('https://linkedin.com/in/vijay-purandare', '_blank'),
+      action: () => window.open('https://www.linkedin.com/in/vijay-purandare-0283672b1?utm_source=share_via&utm_content=profile&utm_medium=member_android', '_blank'),
     },
     {
       id: 'ext-instagram',

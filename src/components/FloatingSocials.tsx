@@ -39,7 +39,7 @@ export default function FloatingSocials() {
     },
     {
       name: "LinkedIn",
-      href: "https://linkedin.com/in/vijay-purandare",
+      href: "https://www.linkedin.com/in/vijay-purandare-0283672b1?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       icon: <Linkedin className="w-4 h-4" />,
     },
     {

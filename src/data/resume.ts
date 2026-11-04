@@ -46,7 +46,7 @@ export const resumeData: ResumeData = {
   pincode: '560068',
   phone: '+91 9019778187',
   email: 'purandarevijay123@gmail.com',
-  linkedin: 'https://linkedin.com/in/vijay-purandare',
+  linkedin: 'https://www.linkedin.com/in/vijay-purandare-0283672b1?utm_source=share_via&utm_content=profile&utm_medium=member_android',
   github: 'https://github.com/vijju9019',
   summary:
     'Aspiring AI Engineer and Computer Science undergraduate with foundations in Software Engineering, Data Structures and Algorithms, Object-Oriented Programming, DBMS, Operating Systems, and Computer Networks. Experienced in building and testing web applications using React.js, Node.js, Express.js, MongoDB, MySQL, Python, JavaScript, HTML, and CSS. Skilled in REST APIs, cloud computing, Docker, Git, Agile, SDLC, problem solving, communication, and teamwork.',

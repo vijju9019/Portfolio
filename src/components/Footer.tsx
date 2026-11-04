@@ -20,7 +20,7 @@ export default function Footer() {
   const socialLinks = [
     { name: 'Email', icon: Mail, url: 'mailto:purandarevijay123@gmail.com' },
     { name: 'GitHub', icon: Github, url: 'https://github.com/vijju9019' },
-    { name: 'LinkedIn', icon: Linkedin, url: 'https://linkedin.com/in/vijay-purandare' },
+    { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/vijay-purandare-0283672b1?utm_source=share_via&utm_content=profile&utm_medium=member_android' },
     { name: 'Twitter', icon: Twitter, url: 'https://x.com/vijaypurandare' },
     { name: 'Instagram', icon: Instagram, url: 'https://instagram.com/jsttviji09' },
   ];
