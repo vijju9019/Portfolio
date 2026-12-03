@@ -20,16 +20,6 @@ export const achievements: Achievement[] = [
     icon: 'trophy',
   },
   {
-    id: 'gdg-zynex-2025',
-    title: 'GDG ZyNex Hackathon 2025',
-    subtitle: 'Winner - 1st Place',
-    description:
-      'Secured 1st Place / Winner at the Google Developer Group (GDG) ZyNex Hackathon 2025, building a high-impact AI application sprint.',
-    year: '2025',
-    type: 'winner',
-    icon: 'trophy',
-  },
-  {
     id: 'protovision-2024',
     title: 'ProtoVision Ignite 2024',
     subtitle: 'Top 10 Finalist',

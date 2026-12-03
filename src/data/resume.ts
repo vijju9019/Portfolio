@@ -199,7 +199,6 @@ export const resumeData: ResumeData = {
   ],
   achievements: [
     'Top Team – Amazon Hackathon 6.0 2025',
-    'Winner – GDG ZyNex Hackathon 2025',
     'Top 10 Finalist – ProtoVision Ignite 2024',
     'Participant – Snapdragon AI Lab',
     'Solved 100+ DSA problems on LeetCode, GeeksforGeeks, HackerRank, and CodeChef',
